@@ -1,0 +1,491 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>10月の日本酒ペアリングメニュー | October Sake Pairing Menu</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Hiragino Sans', 'Yu Gothic', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .language-selector {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        
+        .language-buttons {
+            display: inline-flex;
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 50px;
+            padding: 5px;
+            backdrop-filter: blur(10px);
+        }
+        
+        .lang-btn {
+            padding: 15px 30px;
+            border: none;
+            border-radius: 45px;
+            cursor: pointer;
+            font-size: 1.1em;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            margin: 0 3px;
+        }
+        
+        .lang-btn.active {
+            background: white;
+            color: #2c3e50;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+        }
+        
+        .lang-btn:not(.active) {
+            background: transparent;
+            color: white;
+        }
+        
+        .lang-btn:not(.active):hover {
+            background: rgba(255, 255, 255, 0.1);
+        }
+        
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+            overflow: hidden;
+        }
+        
+        .header {
+            background: linear-gradient(45deg, #667eea, #764ba2);
+            color: white;
+            padding: 30px;
+            text-align: center;
+        }
+        
+        .header h1 {
+            font-size: 2.2em;
+            margin-bottom: 10px;
+            font-weight: 300;
+        }
+        
+        .header p {
+            opacity: 0.9;
+            font-size: 1.1em;
+        }
+        
+        .sake-list {
+            padding: 30px;
+        }
+        
+        .sake-item {
+            margin-bottom: 25px;
+            border: 2px solid transparent;
+            border-radius: 15px;
+            padding: 20px;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            position: relative;
+            background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+        }
+        
+        .sake-item:hover {
+            border-color: #764ba2;
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(118, 75, 162, 0.2);
+        }
+        
+        .sake-item.active {
+            border-color: #e74c3c;
+            background: linear-gradient(135deg, #fff5f5 0%, #ffe6e6 100%);
+        }
+        
+        .sake-number {
+            display: inline-block;
+            width: 35px;
+            height: 35px;
+            background: #e74c3c;
+            color: white;
+            border-radius: 50%;
+            text-align: center;
+            line-height: 35px;
+            font-weight: bold;
+            margin-right: 15px;
+        }
+        
+        .sake-name {
+            font-size: 1.3em;
+            font-weight: 600;
+            color: #2c3e50;
+            margin-bottom: 8px;
+        }
+        
+        .sake-origin {
+            color: #7f8c8d;
+            font-size: 1em;
+            margin-bottom: 12px;
+        }
+        
+        .pairing-info {
+            font-size: 0.95em;
+            color: #34495e;
+            line-height: 1.5;
+        }
+        
+        .sake-details {
+            display: none;
+            margin-top: 20px;
+            padding: 20px;
+            background: rgba(255, 255, 255, 0.8);
+            border-radius: 10px;
+            border-left: 4px solid #764ba2;
+        }
+        
+        .sake-details.show {
+            display: block;
+            animation: fadeIn 0.5s ease;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .details-content h3 {
+            color: #2c3e50;
+            margin-bottom: 15px;
+            font-size: 1.2em;
+        }
+        
+        .details-content p {
+            line-height: 1.6;
+            color: #34495e;
+            margin-bottom: 10px;
+        }
+        
+        .click-instruction {
+            text-align: center;
+            margin-bottom: 20px;
+            color: #7f8c8d;
+            font-style: italic;
+        }
+        
+        /* Language-specific content */
+        .content-ja, .content-en {
+            display: none;
+        }
+        
+        .content-ja.active, .content-en.active {
+            display: block;
+        }
+    </style>
+</head>
+<body>
+    <!-- Language Selector -->
+    <div class="language-selector">
+        <div class="language-buttons">
+            <button class="lang-btn" onclick="switchLanguage('ja')">日本語</button>
+            <button class="lang-btn active" onclick="switchLanguage('en')">English</button>
+        </div>
+    </div>
+
+    <div class="container">
+        <!-- Japanese Header -->
+        <div class="header content-ja">
+            <h1>🍶 10月の日本酒ペアリングメニュー</h1>
+            <p>2024年10月 - 秋の日本酒セレクション</p>
+        </div>
+        
+        <!-- English Header -->
+        <div class="header content-en active">
+            <h1>🍶 October Sake Pairing Menu</h1>
+            <p>October 2024 - Autumn Sake Selection</p>
+        </div>
+        
+        <div class="sake-list">
+            <!-- Japanese Instructions -->
+            <p class="click-instruction content-ja">各日本酒名をクリックすると詳細情報が表示されます</p>
+            <!-- English Instructions -->
+            <p class="click-instruction content-en active">Click on each sake name to view detailed information</p>
+            
+            <!-- Sake Item 1: Abis -->
+            <div class="sake-item" onclick="toggleDetails(1)">
+                <span class="sake-number">①</span>
+                
+                <!-- Japanese Content -->
+                <div class="content-ja">
+                    <div class="sake-name">あびす (Abis)</div>
+                    <div class="sake-origin">静岡県</div>
+                    <div class="pairing-info">しじみの吸い出し、海ぶどう・わかめ、あん肝と奈良漬の巻物</div>
+                </div>
+                
+                <!-- English Content -->
+                <div class="content-en active">
+                    <div class="sake-name">Abis</div>
+                    <div class="sake-origin">Shizuoka Prefecture</div>
+                    <div class="pairing-info">Corbicula soup, sea grapes & wakame, monkfish liver with Nara pickles roll</div>
+                </div>
+                
+                <div class="sake-details" id="details1">
+                    <!-- Japanese Details -->
+                    <div class="details-content content-ja">
+                        <h3>🌊 あびすの特徴</h3>
+                        <p>静岡県で醸造される個性的な日本酒。深くリッチな味わいが特徴で、しじみの旨味を引き立て、海ぶどうやわかめなどの海の幸と相性抜群。</p>
+                        <p>あん肝や奈良漬けの濃厚な味わいにも負けない<strong>力強い個性</strong>を持つお酒です。常温で飲むことで、その力強い個性を存分に味わえます。</p>
+                    </div>
+                    
+                    <!-- English Details -->
+                    <div class="details-content content-en active">
+                        <h3>🌊 Abis Characteristics</h3>
+                        <p>A distinctive sake crafted in Shizuoka Prefecture. Characterized by its deep, rich flavor profile, it beautifully enhances the umami of shijimi clams and pairs exceptionally well with sea treasures like sea grapes and wakame seaweed.</p>
+                        <p>This sake possesses a <strong>robust character</strong> that stands up perfectly to the rich intensity of monkfish liver and Nara-zuke pickles. Best served at room temperature to appreciate its full-bodied character.</p>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Sake Item 2 -->
+            <div class="sake-item" onclick="toggleDetails(2)">
+                <span class="sake-number">②</span>
+                
+                <div class="content-ja">
+                    <div class="sake-name">金澤屋 純吟 秋上がり</div>
+                    <div class="sake-origin">福島県</div>
+                    <div class="pairing-info">刺身</div>
+                </div>
+                
+                <div class="content-en active">
+                    <div class="sake-name">Kanazawaya Jungin Akiagari</div>
+                    <div class="sake-origin">Fukushima Prefecture</div>
+                    <div class="pairing-info">Sashimi</div>
+                </div>
+                
+                <div class="sake-details" id="details2">
+                    <div class="details-content content-ja">
+                        <h3>🍂 金澤屋 純吟 秋上がりの特徴</h3>
+                        <p>福島の蔵元が丁寧に醸した<strong>純米吟醸</strong>。夏の間、蔵でゆっくりと熟成させた「秋上がり」で、角が取れたまろやかで円熟した味わいに。</p>
+                        <p>優しい吟醸香と洗練された旨味が、刺身の繊細な風味を包み込みます。少し冷やして、優しい吟醸香と洗練された旨味を楽しみましょう。</p>
+                    </div>
+                    
+                    <div class="details-content content-en active">
+                        <h3>🍂 Kanazawaya Jungin Akiagari Characteristics</h3>
+                        <p>A carefully crafted <strong>Junmai Ginjo</strong> from a Fukushima brewery. This "Akiagari" (autumn-matured) sake has been aged slowly in the brewery throughout summer, resulting in a mellow, well-rounded flavor with smooth edges.</p>
+                        <p>Its gentle Ginjo aroma and refined umami gently embrace the delicate flavors of sashimi. Serve slightly chilled to enjoy the gentle Ginjo aroma and refined umami.</p>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Sake Item 3 -->
+            <div class="sake-item" onclick="toggleDetails(3)">
+                <span class="sake-number">③</span>
+                
+                <div class="content-ja">
+                    <div class="sake-name">菊姫 ひやおろし 純米</div>
+                    <div class="sake-origin">石川県</div>
+                    <div class="pairing-info">蒸しあわびの肝ソース、西京焼きの黒ムツ</div>
+                </div>
+                
+                <div class="content-en active">
+                    <div class="sake-name">Kikuhime Hiyaoroshi Junmai</div>
+                    <div class="sake-origin">Ishikawa Prefecture</div>
+                    <div class="pairing-info">Steamed abalone with liver sauce, Saikyo-yaki grilled black cod</div>
+                </div>
+                
+                <div class="sake-details" id="details3">
+                    <div class="details-content content-ja">
+                        <h3>🌾 菊姫 ひやおろし 純米の特徴</h3>
+                        <p>石川県の名門蔵、菊姫の<strong>秋季限定品</strong>。力強く芳醇な味わいが特徴で、米の旨味が濃厚に感じられます。</p>
+                        <p>蒸しあわびの肝ソースや西京焼きの黒ムツなど、贅沢で甘みのある料理と絶妙なマリアージュ。深い味わいが料理を引き立てます。濃厚な料理と相性抜群。常温がおすすめです。</p>
+                    </div>
+                    
+                    <div class="details-content content-en active">
+                        <h3>🌾 Kikuhime Hiyaoroshi Junmai Characteristics</h3>
+                        <p>A <strong>limited autumn release</strong> from Kikuhime, one of Ishikawa's most prestigious breweries. Known for its powerful, full-bodied character, this sake features rich rice umami.</p>
+                        <p>Complements the luxurious richness of steamed abalone with liver sauce and the sweet, savory notes of Saikyo-yaki grilled black cod. The substantial depth of flavor elevates each dish. Pairs exceptionally well with rich, savory dishes. Serve at room temperature.</p>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Sake Item 4 -->
+            <div class="sake-item" onclick="toggleDetails(4)">
+                <span class="sake-number">④</span>
+                
+                <div class="content-ja">
+                    <div class="sake-name">船中八策 ひやおろし 純米</div>
+                    <div class="sake-origin">高知県</div>
+                    <div class="pairing-info">握り寿司6貫</div>
+                </div>
+                
+                <div class="content-en active">
+                    <div class="sake-name">Senchu Hassaku Hiyaoroshi Junmai</div>
+                    <div class="sake-origin">Kochi Prefecture</div>
+                    <div class="pairing-info">Nigiri sushi (6 pieces)</div>
+                </div>
+                
+                <div class="sake-details" id="details4">
+                    <div class="details-content content-ja">
+                        <h3>🏔️ 船中八策 ひやおろし 純米の特徴</h3>
+                        <p>高知の蔵元が醸す<strong>キレのある辛口純米酒</strong>。坂本龍馬の有名な政治構想にちなんで名付けられました。</p>
+                        <p>すっきりとした口当たりと爽やかな後味が特徴。握り寿司6貫それぞれの個性を引き立てる、完璧な食中酒です。寿司との相性は最高。冷やして、そのキレの良さを堪能してください。</p>
+                    </div>
+                    
+                    <div class="details-content content-en active">
+                        <h3>🏔️ Senchu Hassaku Hiyaoroshi Junmai Characteristics</h3>
+                        <p>A <strong>crisp, dry-style Junmai sake</strong> from a Kochi brewery. Named after Sakamoto Ryoma's famous political vision.</p>
+                        <p>Characterized by its clean mouthfeel and refreshing finish. It's the perfect food sake that brings out the individual flavors of each of the 6 pieces of nigiri sushi. The ultimate sushi companion. Serve chilled to enhance its refreshing character.</p>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Sake Item 5 -->
+            <div class="sake-item" onclick="toggleDetails(5)">
+                <span class="sake-number">⑤</span>
+                
+                <div class="content-ja">
+                    <div class="sake-name">〆張鶴 純米吟醸 秋上がり</div>
+                    <div class="sake-origin">新潟県</div>
+                    <div class="pairing-info">茶碗蒸し</div>
+                </div>
+                
+                <div class="content-en active">
+                    <div class="sake-name">Shimedari-tsuru Junmai Ginjo Akiagari</div>
+                    <div class="sake-origin">Niigata Prefecture</div>
+                    <div class="pairing-info">Chawanmushi (savory egg custard)</div>
+                </div>
+                
+                <div class="sake-details" id="details5">
+                    <div class="details-content content-ja">
+                        <h3>🐉 〆張鶴 純米吟醸 秋上がりの特徴</h3>
+                        <p>新潟県村上市の老舗蔵が造る<strong>洗練された純米吟醸</strong>。秋の熟成で、フルーティーな香りと柔らかく滑らかな舌触りが完璧に磨かれました。</p>
+                        <p>エレガントで繊細な味わいが、茶碗蒸しの優しい風味を美しく引き立てます。少し冷やして、フルーティーな香りと滑らかな舌触りを楽しみましょう。</p>
+                    </div>
+                    
+                    <div class="details-content content-en active">
+                        <h3>🐉 Shimedari-tsuru Junmai Ginjo Akiagari Characteristics</h3>
+                        <p>A <strong>refined yet umami-rich Junmai Ginjo</strong> from a long-established brewery in Murakami City, Niigata. The autumn maturation process has polished its fruity aroma and soft, smooth texture to perfection.</p>
+                        <p>This elegant and delicate sake beautifully enhances the gentle flavors of chawanmushi (savory egg custard). Serve slightly chilled to appreciate its fruity aroma and smooth texture.</p>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Sake Item 6 -->
+            <div class="sake-item" onclick="toggleDetails(6)">
+                <span class="sake-number">⑥</span>
+                
+                <div class="content-ja">
+                    <div class="sake-name">浦霞 ひやおろし 純米</div>
+                    <div class="sake-origin">宮城県</div>
+                    <div class="pairing-info">握り寿司5貫、玉子、お椀</div>
+                </div>
+                
+                <div class="content-en active">
+                    <div class="sake-name">Urakasumi Hiyaoroshi Junmai</div>
+                    <div class="sake-origin">Miyagi Prefecture</div>
+                    <div class="pairing-info">Nigiri sushi (5 pieces), tamago (egg omelet), soup</div>
+                </div>
+                
+                <div class="sake-details" id="details6">
+                    <div class="details-content content-ja">
+                        <h3>💪 浦霞 ひやおろし 純米の特徴</h3>
+                        <p>宮城県を代表する銘酒、浦霞の<strong>秋季限定版</strong>。優しい香りと、ふくよかで柔らかな味わいが特徴。熟成により複雑味が増しています。</p>
+                        <p>穏やかでバランスの取れた味わいが、伝統的な和食の真髄である握り寿司5貫、玉子、お椀と完璧に調和します。万能な食中酒。お好みの温度でお楽しみください。</p>
+                    </div>
+                    
+                    <div class="details-content content-en active">
+                        <h3>💪 Urakasumi Hiyaoroshi Junmai Characteristics</h3>
+                        <p>A <strong>limited autumn edition</strong> from Urakasumi, one of Miyagi's most renowned sake brands. Featuring a gentle aroma and full, soft flavor profile, this sake has gained complexity through maturation.</p>
+                        <p>With its gentle, well-balanced character, it harmonizes perfectly with the essence of traditional Japanese cuisine: 5 pieces of nigiri sushi, tamago (egg omelet), and soup. Versatile sake that complements any traditional Japanese meal. Serve at your preferred temperature.</p>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Sake Item 7 -->
+            <div class="sake-item" onclick="toggleDetails(7)">
+                <span class="sake-number">⑦</span>
+                
+                <div class="content-ja">
+                    <div class="sake-name">風の森</div>
+                    <div class="sake-origin">奈良県</div>
+                    <div class="pairing-info">デザート（アイスクリーム）</div>
+                </div>
+                
+                <div class="content-en active">
+                    <div class="sake-name">Kaze no Mori</div>
+                    <div class="sake-origin">Nara Prefecture</div>
+                    <div class="pairing-info">Dessert (Ice cream)</div>
+                </div>
+                
+                <div class="sake-details" id="details7">
+                    <div class="details-content content-ja">
+                        <h3>🌿 風の森の特徴</h3>
+                        <p>奈良県の革新的な蔵が生み出す<strong>無濾過・無加水の生酒</strong>。軽やかな発泡感が特徴的で、フレッシュでフルーティーな香りと味わいを楽しめます。</p>
+                        <p>アイスクリームとの斬新なペアリングは、新しい日本酒の可能性を感じさせます。現代的でエレガントなスタイルを代表する一本。よく冷やして、そのスパークリングな個性を楽しんでください！</p>
+                    </div>
+                    
+                    <div class="details-content content-en active">
+                        <h3>🌿 Kaze no Mori Characteristics</h3>
+                        <p>An <strong>unfiltered, undiluted nama-sake (unpasteurized sake)</strong> created by an innovative brewery in Nara Prefecture. Characterized by its lightly sparkling, effervescent quality, it offers fresh, fruit-like aromas and flavors.</p>
+                        <p>This is an exciting and unconventional pairing with ice cream dessert. A modern, elegant-style sake that represents contemporary Japanese brewing. Serve well-chilled to enjoy its sparkling character. A delightful pairing with desserts!</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let currentLanguage = 'en';
+        
+        function switchLanguage(lang) {
+            // Update current language
+            currentLanguage = lang;
+            
+            // Update button states
+            document.querySelectorAll('.lang-btn').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            event.target.classList.add('active');
+            
+            // Hide all content
+            document.querySelectorAll('.content-ja, .content-en').forEach(content => {
+                content.classList.remove('active');
+            });
+            
+            // Show selected language content
+            document.querySelectorAll(`.content-${lang}`).forEach(content => {
+                content.classList.add('active');
+            });
+        }
+        
+        function toggleDetails(number) {
+            const details = document.getElementById(`details${number}`);
+            const item = details.parentElement;
+            
+            // Close all other details
+            for (let i = 1; i <= 7; i++) {
+                if (i !== number) {
+                    document.getElementById(`details${i}`).classList.remove('show');
+                    document.getElementById(`details${i}`).parentElement.classList.remove('active');
+                }
+            }
+            
+            // Toggle current details
+            if (details.classList.contains('show')) {
+                details.classList.remove('show');
+                item.classList.remove('active');
+            } else {
+                details.classList.add('show');
+                item.classList.add('active');
+            }
+        }
+    </script>
+</body>
+</html>
